@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>NAVI – Datenschutzerklärung / Privacy Policy</title>
 <!--
-  NAVI-Datenschutzseite für GitHub Pages (keine externen Schriften, Skripte oder Cookies).
-  Ausgefüllt mit Name, Anschrift, E-Mail und Aufsichtsbehörde – so veröffentlichbar. Noch offen:
-  1) TELEFON: im Impressum (deutsch + englisch) vorbereitet, aber auskommentiert → Nummer eintragen, Kommentarzeichen entfernen.
-  2) TESTFASSUNG: Routing und Suche laufen über die Demo-Server von FOSSGIS und komoot (gradle.properties-Standard).
-     Sobald die App auf den eigenen Server zeigt, den Inhalt von dataprotection-eigener-server.html hierher kopieren
-     (gleiche URL).
-  3) Abschnitt 6 („Kauf über Google Play“) nur behalten, wenn die App kostenpflichtig ist; sonst löschen und neu nummerieren.
-  4) Adresse dieser Seite in gradle.properties unter navi.privacyUrl und in der Play Console eintragen.
+  NAVI-Datenschutzseite (keine externen Schriften, Skripte oder Cookies). Fassung für den eigenen Server, Stand 14.12.2026:
+  netcup-VPS, route.navi-app.eu (Valhalla in Docker) + search.navi-app.eu (Photon als Systemdienst) hinter Caddy.
+  Veröffentlicht über GitHub Pages (bewusst getrennt vom App-Server: bleibt erreichbar, auch wenn der Server ausfällt).
+  Abschnitt 11 beruht auf dem geprüften Stand: kein Zugriffsprotokoll in Caddy, log-Filter ohne IP/Adresse/Kopfzeilen,
+  Valhalla protokolliert nur „POST /route“ + Antwortgröße, Photon keine Anfragen. KEIN Rate-Limit → kein Satz dazu.
+  Wird später ein Rate-Limit eingebaut: Abschnitt 11 um die IP im Arbeitsspeicher ergänzen.
+  Noch offen: TELEFON im Impressum (deutsch + englisch) vorbereitet, aber auskommentiert.
   Keine Rechtsberatung – im Zweifel prüfen lassen.
 -->
 <style>
@@ -44,7 +44,7 @@
 <main>
 <header>
   <h1><span>NAVI</span> – Datenschutz · Privacy</h1>
-  <p class="sub">Stand / Last updated: November 2026 · App-Version 1.4</p>
+  <p class="sub">Stand / Last updated: Dezember 2026 · App-Version 1.7</p>
   <nav class="lang"><a href="#de">Deutsch</a><a href="#en">English</a></nav>
 </header>
 
@@ -55,10 +55,10 @@
 <div class="box">
   <strong>Kurz gesagt</strong>
   <ul>
-    <li>Kein Konto, keine Werbung, kein Tracking, keine Analyse-Werkzeuge.</li>
+    <li>Kein Konto, keine Werbung, kein Tracking und keine Analyse-Werkzeuge durch NAVI.</li>
     <li>Dein Standort wird auf dem Gerät verarbeitet und nur dann an Karten-, Routing- und Suchdienste geschickt, wenn eine Funktion es braucht.</li>
     <li>Favoriten, Häuser, Suchverlauf und Einstellungen bleiben auf deinem Gerät.</li>
-    <li>Der Anbieter betreibt keine eigenen Server. Für Routing und Suche nutzt die App öffentliche Dienste (siehe Abschnitt 4).</li>
+    <li>Routing und Suche laufen auf einem eigenen Server des Anbieters in der EU. Er speichert weder Anfragen noch IP-Adressen.</li>
   </ul>
 </div>
 
@@ -85,17 +85,17 @@
 <table>
   <tr><th>Funktion</th><th>Empfänger (Standard)</th><th>Übermittelte Inhalte</th></tr>
   <tr><td>Kartenanzeige</td><td>OpenFreeMap (tiles.openfreemap.org)</td><td>Abruf der Kartenkacheln für den sichtbaren Ausschnitt</td></tr>
-  <tr><td>Routenberechnung</td><td>FOSSGIS e.&nbsp;V. (valhalla1.openstreetmap.de)</td><td>Start- und Zielkoordinaten, Routenoptionen (z.&nbsp;B. Maut meiden), ggf. Fahrtrichtung und zu umfahrende Bereiche, Sprache und Einheit der Ansagen</td></tr>
-  <tr><td>Adresssuche</td><td>komoot (photon.komoot.io)</td><td>Suchbegriff und ungefährer Standort (auf etwa 1&nbsp;km gerundet), damit nahe Treffer zuerst erscheinen</td></tr>
+  <tr><td>Routenberechnung</td><td>Server des Anbieters (route.navi-app.eu), gehostet bei der netcup GmbH (Karlsruhe) in einem Rechenzentrum in der EU</td><td>Start- und Zielkoordinaten, Routenoptionen (z.&nbsp;B. Maut meiden), ggf. Fahrtrichtung und zu umfahrende Bereiche, Sprache und Einheit der Ansagen</td></tr>
+  <tr><td>Adresssuche</td><td>Server des Anbieters (search.navi-app.eu), wie oben</td><td>Suchbegriff und ungefährer Standort (auf etwa 1&nbsp;km gerundet), damit nahe Treffer zuerst erscheinen</td></tr>
   <!-- Später mit navi.areaNamesAvailable=true: Zeile erweitern um „Viertel- und Stadtnamen (abschaltbar)“ / „bzw. deine aktuelle Position – höchstens alle 15 Sekunden und erst nach mindestens 200 m Fahrt“ -->
-  <tr><td>Ort per langem Druck</td><td>komoot (photon.komoot.io)</td><td>Koordinaten des angetippten Punkts</td></tr>
+  <tr><td>Ort per langem Druck</td><td>Server des Anbieters (search.navi-app.eu), wie oben</td><td>Koordinaten des angetippten Punkts</td></tr>
   <tr><td>Waschanlagen auf der Karte (abschaltbar)</td><td>Overpass API (overpass-api.de, overpass.private.coffee)</td><td>Rechteckiger Kartenausschnitt von ca. 19 × 19 km</td></tr>
   <tr><td>Stau- und Sperrungsmeldungen (abschaltbar)</td><td>Die Autobahn GmbH des Bundes (verkehr.autobahn.de)</td><td>Nur die Nummern der Autobahnen auf deiner Route – <strong>kein Standort</strong></td></tr>
 </table>
 </div>
 <p>In den Einstellungen („Hilfe → Server“) kannst du eigene Server für Routing und Suche eintragen; diese Anfragen gehen dann ausschließlich an deine Server.</p>
 <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO – die Anfragen sind für die jeweils genutzte Funktion erforderlich.</p>
-<p>Die genannten Betreiber verarbeiten die Daten in eigener Verantwortung; Einzelheiten stehen in deren Datenschutzerklärungen.</p>
+<p>Den Server für Routing und Suche stellt die netcup GmbH bereit; sie handelt im Auftrag und nach Weisung des Anbieters (Auftragsverarbeitung nach Art. 28 DSGVO). Die übrigen genannten Betreiber verarbeiten die Daten in eigener Verantwortung; Einzelheiten stehen in deren Datenschutzerklärungen.</p>
 
 <h3>5. Daten auf deinem Gerät</h3>
 <p>Nur lokal gespeichert: Einstellungen, Favoriten (Zuhause, Arbeit, gespeicherte Ziele), markierte Häuser und der Suchverlauf (die letzten 10 Ziele). Du kannst Favoriten, Häuser und Verlauf in der App löschen; beim Deinstallieren werden alle Daten entfernt.</p>
@@ -108,7 +108,7 @@
 <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b und c DSGVO. Bestellangaben werden so lange aufbewahrt, wie es steuer- und handelsrechtliche Pflichten verlangen (bis zu 10 Jahre).</p>
 
 <h3>7. Statistiken von Google Play</h3>
-<p>Über die Play Console erhält der Anbieter zusammengefasste Statistiken (z.&nbsp;B. Installationen, Bewertungen) und – falls du der Weitergabe von Diagnosedaten an Google zugestimmt hast – technische Absturzberichte ohne Namen oder Kontaktdaten. Die App selbst enthält dafür keine eigenen Werkzeuge.</p>
+<p>Über die Play Console erhält der Anbieter zusammengefasste Statistiken (z.&nbsp;B. Installationen, Bewertungen) und – falls du der Weitergabe von Diagnosedaten an Google zugestimmt hast – technische Absturzberichte ohne Namen oder Kontaktdaten. Die App selbst enthält dafür keine eigenen Werkzeuge. Für Käufe ist die Bibliothek von Google Play eingebunden; sie kann technische Diagnosedaten an Google übermitteln. Verantwortlich dafür ist Google.</p>
 
 <h3>8. Android Auto</h3>
 <p>Im Auto überträgt Android Auto Karte, Hinweise und Bedienung zwischen Handy und Fahrzeug. Dabei fließen keine Daten an den Anbieter von NAVI.</p>
@@ -126,11 +126,11 @@
 
 <h3>11. Speicherdauer</h3>
 <p>Daten auf deinem Gerät bleiben, bis du sie löschst oder die App deinstallierst.</p>
-<p>Der Anbieter speichert keine Standort- oder Suchdaten. Ob und wie lange die Server unter Abschnitt 4 Anfragen protokollieren, richtet sich nach deren Betreibern.</p>
+<p>Der Server des Anbieters beantwortet Anfragen und vergisst sie danach: Er führt kein Zugriffsprotokoll und speichert weder IP-Adressen noch Koordinaten oder Suchbegriffe. Technische Betriebsmeldungen (z.&nbsp;B. Start eines Dienstes, Fehler) enthalten weder IP-Adressen noch Standorte oder Suchbegriffe.</p>
+<p>Ob und wie lange die übrigen Server unter Abschnitt 4 Anfragen protokollieren, richtet sich nach deren Betreibern.</p>
 
 <h3>12. Diese Webseite</h3>
 <p>Diese Seite wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf verarbeitet GitHub deine IP-Adresse und technische Angaben, um die Seite auszuliefern und vor Angriffen zu schützen. Die Seite setzt keine Cookies, lädt keine externen Schriften oder Skripte und enthält kein Tracking. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Einzelheiten: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
-<!-- prüfen: Grundlage der Übermittlung in die USA laut GitHub (EU-US Data Privacy Framework bzw. Standardvertragsklauseln) -->
 
 <h3>13. Deine Rechte</h3>
 <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Da der Anbieter keine personenbezogenen Daten aus der App speichert, betreffen diese Rechte meist die Daten auf deinem Gerät, die du selbst löschen kannst. Anfragen: <a href="mailto:kdsoftware@outlook.de">kdsoftware@outlook.de</a>.</p>
@@ -162,10 +162,10 @@
 <div class="box">
   <strong>In short</strong>
   <ul>
-    <li>No account, no ads, no tracking, no analytics tools.</li>
+    <li>No account, no ads, no tracking and no analytics tools by NAVI.</li>
     <li>Your location is processed on your device and only sent to map, routing and search services when a feature needs it.</li>
     <li>Favorites, houses, search history and settings stay on your device.</li>
-    <li>The provider runs no servers of its own. For routing and search the app uses public services (see section 4).</li>
+    <li>Routing and search run on the provider’s own server in the EU. It stores neither requests nor IP addresses.</li>
   </ul>
 </div>
 
@@ -192,16 +192,16 @@
 <table>
   <tr><th>Feature</th><th>Recipient (default)</th><th>Data sent</th></tr>
   <tr><td>Map display</td><td>OpenFreeMap (tiles.openfreemap.org)</td><td>Requests for the map tiles of the visible area</td></tr>
-  <tr><td>Route calculation</td><td>FOSSGIS e.&nbsp;V. (valhalla1.openstreetmap.de)</td><td>Start and destination coordinates, route options (e.g. avoid tolls), heading and areas to avoid if any, language and units of the instructions</td></tr>
-  <tr><td>Address search</td><td>komoot (photon.komoot.io)</td><td>Search term and approximate location (rounded to about 1&nbsp;km), so that nearby results come first</td></tr>
-  <tr><td>Place by long press</td><td>komoot (photon.komoot.io)</td><td>Coordinates of the tapped point</td></tr>
+  <tr><td>Route calculation</td><td>Provider’s server (route.navi-app.eu), hosted by netcup GmbH (Karlsruhe, Germany) in a data centre in the EU</td><td>Start and destination coordinates, route options (e.g. avoid tolls), heading and areas to avoid if any, language and units of the instructions</td></tr>
+  <tr><td>Address search</td><td>Provider’s server (search.navi-app.eu), as above</td><td>Search term and approximate location (rounded to about 1&nbsp;km), so that nearby results come first</td></tr>
+  <tr><td>Place by long press</td><td>Provider’s server (search.navi-app.eu), as above</td><td>Coordinates of the tapped point</td></tr>
   <tr><td>Car washes on the map (can be turned off)</td><td>Overpass API (overpass-api.de, overpass.private.coffee)</td><td>Rectangular map area of about 19 × 19 km</td></tr>
   <tr><td>Traffic jams and closures (can be turned off)</td><td>Die Autobahn GmbH des Bundes (verkehr.autobahn.de)</td><td>Only the numbers of the motorways on your route – <strong>no location</strong></td></tr>
 </table>
 </div>
 <p>In the settings (“Help → Server”) you can enter your own routing and search servers; these requests then go only to your servers.</p>
 <p><strong>Legal basis:</strong> Art. 6(1)(b) GDPR – the requests are necessary for the feature you use.</p>
-<p>The operators listed process the data under their own responsibility; details are in their privacy policies.</p>
+<p>The routing and search server is provided by netcup GmbH, acting on behalf of and as instructed by the provider (data processing under Art. 28 GDPR). The other operators listed process the data under their own responsibility; details are in their privacy policies.</p>
 
 <h3>5. Data on your device</h3>
 <p>Stored locally only: settings, favorites (home, work, saved destinations), marked houses and search history (the last 10 destinations). You can delete favorites, houses and history in the app; uninstalling the app removes all data.</p>
@@ -214,7 +214,7 @@
 <p><strong>Legal basis:</strong> Art. 6(1)(b) and (c) GDPR. Order information is kept as long as tax and commercial law require (up to 10 years).</p>
 
 <h3>7. Statistics from Google Play</h3>
-<p>Through the Play Console the provider receives aggregated statistics (e.g. installs, ratings) and – if you agreed to share diagnostic data with Google – technical crash reports without names or contact details. The app itself contains no tools for this.</p>
+<p>Through the Play Console the provider receives aggregated statistics (e.g. installs, ratings) and – if you agreed to share diagnostic data with Google – technical crash reports without names or contact details. The app itself contains no tools for this. Google Play’s library for purchases is included; it may send technical diagnostic data to Google, which is responsible for it.</p>
 
 <h3>8. Android Auto</h3>
 <p>In the car, Android Auto transfers the map, alerts and controls between phone and vehicle. No data goes to the provider of NAVI.</p>
@@ -232,7 +232,8 @@
 
 <h3>11. Retention</h3>
 <p>Data on your device stays until you delete it or uninstall the app.</p>
-<p>The provider stores no location or search data. Whether and how long the servers in section 4 log requests depends on their operators.</p>
+<p>The provider’s server answers requests and then forgets them: it keeps no access log and stores neither IP addresses nor coordinates or search terms. Technical operating messages (e.g. a service starting, errors) contain neither IP addresses nor locations or search terms.</p>
+<p>Whether and how long the other servers in section 4 log requests depends on their operators.</p>
 
 <h3>12. This website</h3>
 <p>This page is served via GitHub Pages (GitHub Inc., USA). When you open it, GitHub processes your IP address and technical information to deliver the page and protect it against attacks. The page sets no cookies, loads no external fonts or scripts and contains no tracking. The legal basis is Art. 6(1)(f) GDPR. Details: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
